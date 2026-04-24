@@ -1,0 +1,58 @@
+{
+  "sender": {
+    "postal": "〒957-0101",
+    "address": "新潟県北蒲原郡聖籠町東港7丁目6068-15",
+    "name": "朝日物流センター営業所",
+    "company": "4D株式会社"
+  },
+  "receiver": {
+    "company": "彩資生株式会社",
+    "factory": "狭山工場",
+    "address": "埼玉県狭山市柏原418-3",
+    "tel": "04-2900-1001",
+    "fax": "04-2900-1021"
+  },
+  "shipments": [
+    {
+      "denpyo_no": "0000115479",
+      "process_date": "2026年04月23日",
+      "items": [
+        {"hachuu_no": "54-0127", "code_no": "11607", "lot_no": "MFV11S1", "hinmei": "ハードアンカー NB2 120g", "irisu": "36.0", "kosuu": "220.0", "suuryou": "7,920"},
+        {"hachuu_no": "54-0127", "code_no": "11607", "lot_no": "MFV11S1", "hinmei": "ハードアンカー NB2 120g", "irisu": "31.0", "kosuu": "1.0", "suuryou": "31"},
+        {"hachuu_no": "54-0127", "code_no": "11608", "lot_no": "MFV11S1", "hinmei": "ハードアンカー NB4 120g", "irisu": "36.0", "kosuu": "222.0", "suuryou": "7,992"},
+        {"hachuu_no": "54-0127", "code_no": "11608", "lot_no": "MFV11S1", "hinmei": "ハードアンカー NB4 120g", "irisu": "34.0", "kosuu": "1.0", "suuryou": "34"}
+      ]
+    },
+    {
+      "denpyo_no": "0000115480",
+      "process_date": "2026年04月23日",
+      "items": [
+        {"hachuu_no": "54-0127", "code_no": "11608", "lot_no": "MFV11S1", "hinmei": "ハードアンカー NB4 120g", "irisu": "36.0", "kosuu": "109.0", "suuryou": "3,924"},
+        {"hachuu_no": "54-0127", "code_no": "11608", "lot_no": "MFV11S1", "hinmei": "ハードアンカー NB4 120g", "irisu": "35.0", "kosuu": "1.0", "suuryou": "35"},
+        {"hachuu_no": "54-0127", "code_no": "11610", "lot_no": "MFV11S1", "hinmei": "ハードアンカー NB6 120g", "irisu": "36.0", "kosuu": "222.0", "suuryou": "7,992"},
+        {"hachuu_no": "54-0127", "code_no": "11610", "lot_no": "MFV11S1", "hinmei": "ハードアンカー NB6 120g", "irisu": "28.0", "kosuu": "1.0", "suuryou": "28"}
+      ]
+    },
+    {
+      "denpyo_no": "0000115481",
+      "process_date": "2026年04月23日",
+      "items": [
+        {"hachuu_no": "54-0127", "code_no": "11610", "lot_no": "MFV11S1", "hinmei": "ハードアンカー NB6 120g", "irisu": "36.0", "kosuu": "221.0", "suuryou": "7,956"},
+        {"hachuu_no": "54-0127", "code_no": "11610", "lot_no": "MFV11S1", "hinmei": "ハードアンカー NB6 120g", "irisu": "15.0", "kosuu": "1.0", "suuryou": "15"},
+        {"hachuu_no": "54-0127", "code_no": "11612", "lot_no": "MFV11S1", "hinmei": "ハードアンカー NB8 120g", "irisu": "36.0", "kosuu": "110.0", "suuryou": "3,960"},
+        {"hachuu_no": "54-0127", "code_no": "11612", "lot_no": "MFV11S1", "hinmei": "ハードアンカー NB8 120g", "irisu": "17.0", "kosuu": "1.0", "suuryou": "17"}
+      ]
+    },
+    {
+      "denpyo_no": "0000115482",
+      "process_date": "2026年04月23日",
+      "items": [
+        {"hachuu_no": "54-0127", "code_no": "11610", "lot_no": "MFV11S1", "hinmei": "ハードアンカー NB6 120g", "irisu": "36.0", "kosuu": "221.0", "suuryou": "7,956"},
+        {"hachuu_no": "54-0127", "code_no": "11610", "lot_no": "MFV11S1", "hinmei": "ハードアンカー NB6 120g", "irisu": "15.0", "kosuu": "1.0", "suuryou": "15"},
+        {"hachuu_no": "54-0127", "code_no": "11612", "lot_no": "MFV11S1", "hinmei": "ハードアンカー NB8 120g", "irisu": "12.0", "kosuu": "1.0", "suuryou": "12"},
+        {"hachuu_no": "54-0127", "code_no": "11610", "lot_no": "MFV11S1", "hinmei": "ハードアンカー NB6 120g", "irisu": "36.0", "kosuu": "222.0", "suuryou": "7,992"},
+        {"hachuu_no": "54-0127", "code_no": "11610", "lot_no": "MFV11S1", "hinmei": "ハードアンカー NB6 120g", "irisu": "14.0", "kosuu": "1.0", "suuryou": "14"}
+      ]
+    }
+  ]
+}
