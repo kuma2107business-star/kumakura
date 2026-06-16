@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import sys
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -116,15 +118,102 @@ def build_pdf(data: dict, out_path: Path) -> None:
     c.save()
 
 
+def upload_to_r2(
+    path: Path,
+    bucket: str,
+    key: str,
+    account_id: str,
+    access_key_id: str,
+    secret_access_key: str,
+    public_base_url: str | None = None,
+) -> str:
+    """Upload a file to Cloudflare R2 and return the object URL."""
+    import boto3
+    from botocore.config import Config
+
+    endpoint_url = f"https://{account_id}.r2.cloudflarestorage.com"
+    client = boto3.client(
+        "s3",
+        endpoint_url=endpoint_url,
+        aws_access_key_id=access_key_id,
+        aws_secret_access_key=secret_access_key,
+        region_name="auto",
+        config=Config(signature_version="s3v4"),
+    )
+    client.upload_file(
+        str(path),
+        bucket,
+        key,
+        ExtraArgs={"ContentType": "application/pdf"},
+    )
+    if public_base_url:
+        return f"{public_base_url.rstrip('/')}/{key}"
+    return f"{endpoint_url}/{bucket}/{key}"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="出荷案内書 PDF generator")
     parser.add_argument("--data", default="data.json", help="Input JSON path")
     parser.add_argument("--out", default="出荷案内書.pdf", help="Output PDF path")
+    parser.add_argument(
+        "--upload",
+        action="store_true",
+        help="Upload the generated PDF to Cloudflare R2 after build",
+    )
+    parser.add_argument(
+        "--r2-bucket",
+        default=os.getenv("R2_BUCKET"),
+        help="R2 bucket name (or set R2_BUCKET)",
+    )
+    parser.add_argument(
+        "--r2-key",
+        default=None,
+        help="R2 object key (defaults to the output filename)",
+    )
+    parser.add_argument(
+        "--r2-public-base-url",
+        default=os.getenv("R2_PUBLIC_BASE_URL"),
+        help="Public base URL for the bucket (optional, or set R2_PUBLIC_BASE_URL)",
+    )
     args = parser.parse_args()
 
     data = json.loads(Path(args.data).read_text(encoding="utf-8"))
-    build_pdf(data, Path(args.out))
-    print(f"Wrote {args.out}")
+    out_path = Path(args.out)
+    build_pdf(data, out_path)
+    print(f"Wrote {out_path}")
+
+    if args.upload:
+        account_id = os.getenv("R2_ACCOUNT_ID")
+        access_key_id = os.getenv("R2_ACCESS_KEY_ID")
+        secret_access_key = os.getenv("R2_SECRET_ACCESS_KEY")
+        missing = [
+            name
+            for name, value in [
+                ("R2_ACCOUNT_ID", account_id),
+                ("R2_ACCESS_KEY_ID", access_key_id),
+                ("R2_SECRET_ACCESS_KEY", secret_access_key),
+                ("--r2-bucket / R2_BUCKET", args.r2_bucket),
+            ]
+            if not value
+        ]
+        if missing:
+            print(
+                "Missing R2 credentials: " + ", ".join(missing),
+                file=sys.stderr,
+            )
+            sys.exit(1)
+
+        key = args.r2_key or out_path.name
+        url = upload_to_r2(
+            out_path,
+            args.r2_bucket,
+            key,
+            account_id,
+            access_key_id,
+            secret_access_key,
+            args.r2_public_base_url,
+        )
+        print(f"Uploaded to {url}")
 
 
 if __name__ == "__main__":
